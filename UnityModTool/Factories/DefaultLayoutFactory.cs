@@ -22,10 +22,17 @@ public class DefaultLayoutFactory : Factory
     {
         var quickAccessTool = new Tool { Id = "QuickAccess", Title = "Quick Access" };
         var filesTool = new OpenFilesViewModel(_assetWorkspace) { Id = "Files", Title = "Open Files" };
-        var previewTool = new Tool { Id = "Preview", Title = "Visual Preview" };
-        var jsonTool = new Tool { Id = "Json", Title = "JSON Preview" };
         var hierarchyTool = new SceneHierarchyViewModel(_assetWorkspace, filesTool) { Id = "Hierarchy", Title = "Scene Hierarchy" };
+        var previewTool = new VisualPreviewViewModel(
+            _assetWorkspace,
+            hierarchyTool,
+            new AssimpMeshFormatCodec())
+        {
+            Id = "Preview",
+            Title = "Visual Preview"
+        };
         var propertiesTool = new ComponentPropertiesViewModel(_assetWorkspace, hierarchyTool) { Id = "Properties", Title = "Properties" };
+        var jsonTool = new JsonPreviewViewModel(_assetWorkspace, hierarchyTool) { Id = "Json", Title = "JSON Preview" };
 
         var hierarchyToolDock = CreateToolDock();
         hierarchyToolDock.VisibleDockables = CreateList<IDockable>(hierarchyTool);

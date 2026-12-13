@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UnityModTool.ViewModels"
+             xmlns:arc="clr-namespace:TKCode.Arc;assembly=TKCode.Arc.Graphics3D.Controls"
+             x:Class="UnityModTool.Views.VisualPreviewView"
+             x:DataType="vm:VisualPreviewViewModel">
+    <Border x:Name="DropTarget"
+            Background="Transparent"
+            DragDrop.AllowDrop="True"
+            BorderThickness="1"
+            BorderBrush="#808080"
+            Margin="8">
+        <Border.ContextMenu>
+            <ContextMenu x:Name="PreviewContextMenu"
+                         Opened="OnPreviewContextMenuOpened" />
+        </Border.ContextMenu>
+        <Grid>
+            <arc:Viewport3D x:Name="MeshViewport"
+                            IsVisible="{Binding IsMeshPreview}"
+                            StageBrush="Transparent" />
+            <Image x:Name="TexturePreview"
+                   IsVisible="{Binding IsTexturePreview}"
+                   Stretch="Uniform" />
+            <TextBlock Text="{Binding PreviewMessage}"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Margin="20"
+                       IsVisible="{Binding HasPreviewMessage}" />
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Spacing="6"
+                        Margin="12"
+                        IsVisible="{Binding HasStatusMessage}">
+                <TextBlock Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Foreground="Red"
+                           IsVisible="{Binding HasActionError}"
+                           MaxWidth="420" />
+                <TextBlock Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           IsVisible="{Binding HasStatusInfo}"
+                           MaxWidth="420" />
+                <ProgressBar IsIndeterminate="True"
+                             IsVisible="{Binding IsImporting}"
+                             Width="180"
+                             HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

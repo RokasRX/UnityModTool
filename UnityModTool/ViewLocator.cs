@@ -34,6 +34,11 @@ public class ViewLocator : IDataTemplate
 
     public bool Match(object? data)
     {
-        return data is ViewModelBase or OpenFilesViewModel or SceneHierarchyViewModel or ComponentPropertiesViewModel;
+        return data is ViewModelBase
+            or OpenFilesViewModel
+            or SceneHierarchyViewModel
+            or ComponentPropertiesViewModel
+            or JsonPreviewViewModel
+            or VisualPreviewViewModel;
     }
 }

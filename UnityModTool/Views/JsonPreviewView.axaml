@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UnityModTool.ViewModels"
+             x:Class="UnityModTool.Views.JsonPreviewView"
+             x:DataType="vm:JsonPreviewViewModel"
+             DragDrop.AllowDrop="True">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <TextBlock Text="{Binding SelectedComponent.Name}"
+                   FontWeight="SemiBold"
+                   Margin="8,6" />
+        <TextBox x:Name="JsonEditor"
+                 Grid.Row="1"
+                 Text="{Binding JsonText, Mode=TwoWay}"
+                 AcceptsReturn="True"
+                 TextWrapping="NoWrap"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 IsEnabled="{Binding HasSelectedComponent}"
+                 FontFamily="monospace"
+                 Margin="6" />
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*" Margin="6">
+            <Button Content="Apply JSON"
+                    Command="{Binding ApplyJsonCommand}"
+                    IsEnabled="{Binding HasSelectedComponent}" />
+            <CheckBox Grid.Column="1"
+                      Content="Auto-apply"
+                      IsChecked="{Binding AutoApply, Mode=TwoWay}"
+                      IsEnabled="{Binding HasSelectedComponent}"
+                      VerticalAlignment="Center"
+                      Margin="10,0" />
+            <TextBlock Grid.Column="2"
+                       Text="{Binding JsonError}"
+                       IsVisible="{Binding HasJsonError}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"
+                       Margin="8,0"
+                       Foreground="Red" />
+        </Grid>
+    </Grid>
+</UserControl>

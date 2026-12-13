@@ -14,10 +14,12 @@
 
   <ItemGroup>
     <PackageReference Include="AssetsTools.NET" Version="3.0.5" />
-    <PackageReference Include="Avalonia" Version="12.1.4" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="AssetsTools.NET.Texture" Version="3.0.2" />
+    <PackageReference Include="AssimpNetter" Version="6.0.6" />
+    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.6" />
     <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
@@ -26,5 +28,6 @@
     <PackageReference Include="Dock.Avalonia" Version="12.1.0.12" />
     <PackageReference Include="Dock.Avalonia.Themes.Fluent" Version="12.1.0.12" />
     <PackageReference Include="Dock.Model.Mvvm" Version="12.1.0.12" />
+    <PackageReference Include="TKCode.Arc.Graphics3D.Controls" Version="1.2.0" />
   </ItemGroup>
 </Project>

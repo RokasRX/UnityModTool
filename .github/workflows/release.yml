@@ -75,7 +75,7 @@ jobs:
               chmod +x "$source_dir/UnityModTool"
             fi
 
-            (cd "$source_dir" && zip -qr "$GITHUB_WORKSPACE/$asset_name.zip" .)
+            (cd "$source_dir" && zip -qr "$GITHUB_WORKSPACE/$asset_name.zip" . -x '*.pdb')
           done
 
       - name: Create GitHub release

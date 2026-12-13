@@ -44,22 +44,22 @@ public static class AssetFileReader
             or NullReferenceException;
     }
 
-    public static List<ComponentViewModel> GetComponents(AssetsFile assetsFile)
+    public static List<ComponentViewModel> GetComponents(AssetsManager manager, AssetsFileInstance assetsFileInstance)
     {
         var components = new List<ComponentViewModel>();
-        foreach (var asset in assetsFile.AssetInfos)
+        foreach (var asset in assetsFileInstance.file.AssetInfos)
         {
             var component = new ComponentViewModel(asset);
+            component.GetData(manager, assetsFileInstance);
             components.Add(component);
         }
+
         return components;
     }
 
     public static List<PropertyViewModel> GetProperties(AssetsManager manager, AssetsFileInstance assetsFileInstance, ComponentViewModel component)
     {
-        manager.LoadClassDatabaseFromPackage(assetsFileInstance.file.Metadata.UnityVersion);
-        var root = manager.GetBaseField(assetsFileInstance, component.AssetFileInfo);
-        component.SetData(root);
+        var root = component.GetData(manager, assetsFileInstance);
         return root.Children
             .Select(child => CreateProperty(child, component))
             .ToList();

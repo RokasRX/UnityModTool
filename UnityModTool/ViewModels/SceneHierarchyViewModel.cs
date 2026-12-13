@@ -117,7 +117,7 @@ public sealed partial class SceneHierarchyViewModel : Tool
 
         if (_openFilesViewModel.SelectedFile is { } file)
         {
-            var components = GetComponents(file.AssetsFileInstance.file);
+            var components = GetComponents(_assetWorkspace.Manager, file.AssetsFileInstance);
             file.SetComponents(components);
             foreach (var component in components)
                 Components.Add(component);
